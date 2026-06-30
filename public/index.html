@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- ===== ЭКРАН ВЫБОРА ПЛАТФОРМЫ ===== -->
+        <div id="platformSelect">
+            <h1>🔥 PLATFORM</h1>
+            <p>Выберите устройство</p>
+            <button id="desktopBtn">💻 Компьютер</button>
+            <button id="mobileBtn">📱 Телефон</button>
+        </div>
+
+        <!-- ===== ЛОГИН ===== -->
+        <div id="login" style="display:none;">
+            <h1>🔥 PLATFORM</h1>
+            <input type="text" id="username" placeholder="Твой ник">
+            <button id="loginBtn">Войти</button>
+        </div>
+
+        <!-- ===== ОСНОВНОЙ ИНТЕРФЕЙС ===== -->
+        <div id="main" style="display:none;">
+            <header>
+                <span id="userName">👤 </span>
+                <span id="userCoins">🪙 0</span>
+                <span id="userRating">⭐ 0</span>
+            </header>
+
+            <div id="menu">
+                <button id="searchBtn">🔍 Поиск</button>
+                <button id="gamesBtn">🎮 Игры</button>
+                <button id="lobbyBtn">📋 Лобби</button>
+            </div>
+
+            <div id="searchPanel" style="display:none;">
+                <input type="text" id="searchInput" placeholder="Введите ник...">
+                <ul id="searchResults"></ul>
+            </div>
+
+            <div id="gamesPanel" style="display:none;">
+                <h3>Доступные игры</h3>
+                <button class="game-btn" data-game="tic">Крестики-нолики</button>
+                <button class="game-btn" data-game="snake">Змейка</button>
+                <button class="game-btn" data-game="math">Математический бой</button>
+                <hr>
+                <button id="allOrNothingBtn">🔥 Всё или ничего</button>
+            </div>
+
+            <div id="lobbyPanel" style="display:none;">
+                <button id="createLobbyBtn">Создать лобби</button>
+                <ul id="lobbyList"></ul>
+            </div>
+
+            <div id="gameArea" style="display:none;">
+                <h3>Игра началась!</h3>
+                <div id="gameContent"></div>
+                <button id="exitGameBtn">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
